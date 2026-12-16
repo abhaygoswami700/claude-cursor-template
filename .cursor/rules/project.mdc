@@ -1,0 +1,38 @@
+---
+description: Shared project rules — the canonical source is AGENTS.md
+alwaysApply: true
+---
+
+# Shared project rules
+
+This repository keeps its agent instructions in one canonical file, `AGENTS.md`,
+shared with Claude Code and any other agent working here.
+
+**Open `AGENTS.md` and read it in full before starting any non-trivial task.**
+This rule is always loaded into context; `AGENTS.md` is not. Reading it is your
+job, not something that happens automatically.
+
+## Hard invariants
+
+These are deliberate duplicates of `AGENTS.md` § 4, kept here so the most
+important constraints still reach a session that never opens that file.
+**`AGENTS.md` is authoritative** if the two ever disagree — and if you change
+one, change both.
+
+- Read a file before editing it. Verify APIs instead of assuming they exist.
+- Keep diffs small and scoped to the request; no drive-by refactors.
+- Match the existing code style and patterns in the repo.
+- Do not add dependencies without asking.
+- Never write secrets or credentials into files.
+- Never run destructive commands, or commit/push, unless explicitly asked.
+- Never claim a command passed without its actual output.
+
+## When unsure
+
+Ask one focused question instead of guessing. For multi-file changes, propose a
+plan and wait for approval before editing.
+
+## Keeping rules in sync
+
+New project rules go in `AGENTS.md` § 7 — not here. This file deliberately
+carries only the short invariant list above, nothing project-specific.
